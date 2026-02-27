@@ -1,0 +1,30 @@
+paths:
+  raw_data: "data/raw"
+  staging: "data/staging"
+  curated: "data/curated"
+  errors: "data/errors"
+  warehouse: "data/warehouse"
+  logs: "logs"
+
+sources:
+  products:
+    file: "flipkart.csv"
+    format: "csv"
+    primary_key: "product_id"
+  transactions:
+    file: "online_retail.csv"
+    format: "csv"
+    primary_key: "InvoiceNo"
+  inventory:
+    file: "inventory.json"
+    format: "json"
+    primary_key: "product_id"
+
+validation:
+  null_threshold_pct: 30       # fail if >30% nulls in critical columns
+  min_price: 0
+  stockout_threshold: 10       # qty below this = at risk
+
+warehouse:
+  db_file: "data/warehouse/retail_warehouse.db"
+  batch_size: 1000
